@@ -65,7 +65,7 @@ def calculate_journey_refunds_df(csv_file_path):
 
 def main():
     # Use the actual CSV file in the directory
-    csv_file_path = "Couts trajets 404B - Feuille 1.csv"
+    csv_file_path = "Couts_trajets_404B.csv"
 
     print("Calculating refunds from CSV file...\n")
     refunds_df = calculate_journey_refunds_df(csv_file_path)
