@@ -40,6 +40,7 @@ def calculate_journey_refunds_df(csv_file_path):
         # Get values for non-Paris people that are not 0
         non_paris_non_zero_values = df.loc[non_paris_mask, column]
         non_paris_non_zero_values = non_paris_non_zero_values[non_paris_non_zero_values != 0]
+        print(non_paris_non_zero_values)
 
         # Calculate mean Mc for this journey
         if len(non_paris_non_zero_values) > 0:
@@ -57,6 +58,9 @@ def calculate_journey_refunds_df(csv_file_path):
 
         # Calculate refunds: max(0, v - Mc) for each person
         refunds_df[column] = df[column].apply(lambda v: max(0, v - Mc))
+
+        # Paris people never get a refund, even if their value is above Mc
+        refunds_df.loc[~non_paris_mask, column] = 0
 
         print("  Refunds calculated\n")
 
